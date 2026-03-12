@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Main styles (Archivo Principal de SASS)
+   ========================================================================== */
+
+/* 
+  Este archivo actúa como el "Índice" o "Entrada Principal" de nuestra arquitectura CSS.
+  Aquí no escribimos reglas CSS directamente (salvo excepciones menores), sino que usamos 
+  la directiva @import para traer todos los fragmentos (partials) organizados en carpetas.
+  Esto sigue la metodología "7-1 Pattern" de SASS, muy utilizada en proyectos profesionales.
+*/
+
+/* 1. Base: Variables globales, colores, tipografías y reseteo del navegador */
+@import 'base/variables';
+@import 'base/reset';
+
+/* 2. Layout: Componentes estructurales que se repiten en las páginas (Cabecera y Pie) */
+@import 'layout/header';
+@import 'layout/footer';
+
+/* 3. Components: Bloques independientes y reutilizables (Metodología BEM) */
+@import 'components/hero';
+/* Portada principal con imagen */
+@import 'components/logistica';
+/* Timeline de procesos */
+@import 'components/card';
+/* Tarjetas del catálogo de áridos */
+@import 'components/filter';
+/* Barra lateral de filtros de zona/material */
+@import 'components/breadcrumb';
+/* Migas de pan para navegación de la página detalle */
+@import 'components/form';
+/* Formulario de presupuesto y calculadora dinámica */
+
+/* ==========================================================================
+   Ajustes Generales de Contenedor
+   ========================================================================== */
+
+/* 
+  Estilo aplicado a la etiqueta <main> para empujar el footer hacia abajo 
+  y asegurar que todas las páginas tengan un alto mínimo visible, 
+  incluso si están vacías de contenido.
+*/
+.main-content {
+    /* Toma el 100% de la altura de la ventana (100vh) menos un aproximado de 200px (header+footer) */
+    min-height: calc(100vh - 200px);
+}

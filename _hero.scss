@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Hero Component (Bloque Visual de Portada)
+   ========================================================================== */
+
+// Importamos expresamente las variables si compilamos este archivo por separado en un entorno de desarrollo moderno
+@import '../base/variables';
+
+/* 
+  Bloque principal: .hero
+  Actúa como ancla para los elementos posicionados absolutamente en su interior.
+*/
+.hero {
+    position: relative; // Fundamental para que __content (absolute) se ancle aquí y no al body de la página
+    background-color: $black;
+    color: $white;
+    text-align: center;
+    overflow: hidden; // Recorta cualquier imagen o elemento que sobresalga de la caja hero
+
+    /* Imagen de fondo del Hero */
+    &__image {
+        width: 100%;
+        height: 60vh;
+        /* Ocupa el 60% de la altura visible de la pantalla (Viewport Height) */
+        object-fit: cover;
+        /* Garantiza que la imagen llene la caja sin achatar o deformar los píxeles */
+        opacity: 0.6;
+        /* Oscurecemos la imagen de fondo un 40% para que el texto blanco resalte más */
+    }
+
+    /* Contenedor del texto superpuesto */
+    &__content {
+        position: absolute;
+        /* Extraído del flujo normal de HTML */
+        /* Las siguientes tres líneas centran el contenido perfectamente a la mitad matemática de su caja padre (.hero) */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 800px;
+    }
+
+    /* Título principal H1 */
+    &__title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: $primary-color;
+
+        /* En resoluciones de Escritorio, el título crece a 4rem de tamaño */
+        @media (min-width: $breakpoint-md) {
+            font-size: 4rem;
+        }
+    }
+
+    /* Subtítulo descriptivo */
+    &__subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+
+        @media (min-width: $breakpoint-md) {
+            font-size: 1.5rem;
+        }
+    }
+
+    /* Call To Action (Botón de Enlace al Catálogo) */
+    &__cta {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background-color: $primary-color;
+        color: $white; // Forzar a blanco para leer bien sobre rojo
+        font-weight: bold;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+        /* Transición suave de 3 décimas de segundo al interactuar (animación UX) */
+
+        /* Interacción Hover: Usa la función darken() nativa de SASS para escurecer dinámicamente el color rojo principal un 10% */
+        &:hover {
+            background-color: darken($primary-color, 10%);
+        }
+    }
+}

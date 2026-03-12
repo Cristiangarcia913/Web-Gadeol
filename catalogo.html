@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Catálogo de áridos de Transportes Gadeol SL. Encuentra arena, grava, zahorra y más para tu obra.">
+    <title>Catálogo de Áridos | Transportes Gadeol SL</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- Header (Nivel 2) -->
+    <header class="header">
+        <div class="header__container">
+            <div class="header__logo">
+                <a href="index.html">
+                    <img src="img/logo.png" alt="Transportes Gadeol SL"
+                        style="height: 60px; width: auto; object-fit: contain;">
+                </a>
+            </div>
+            <nav class="header__nav">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item"><a href="index.html">Inicio</a></li>
+                    <li class="header__nav-item"><a href="catalogo.html">Catálogo de Áridos</a></li>
+                    <li class="header__nav-item"><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="padding: 2rem 1rem; max-width: 1200px; margin: 0 auto; width: 100%;">
+        <div class="catalog">
+
+            <!-- Sidebar / Filtros: Contenedor lateral para los criterios de filtrado -->
+            <aside class="filter">
+                <h2 class="filter__title">Filtrar por Zona</h2>
+                <!-- Primer grupo de filtros: Área geográfica -->
+                <div class="filter__group">
+                    <p class="filter__group-title">Comunidad de Madrid</p>
+                    <label class="filter__option">
+                        <input type="checkbox" name="zona" value="norte"> Zona Norte
+                    </label>
+                    <label class="filter__option">
+                        <input type="checkbox" name="zona" value="sur"> Zona Sur
+                    </label>
+                    <label class="filter__option">
+                        <input type="checkbox" name="zona" value="centro"> Zona Centro
+                    </label>
+                    <label class="filter__option">
+                        <input type="checkbox" name="zona" value="este"> Zona Este
+                    </label>
+                    <label class="filter__option">
+                        <input type="checkbox" name="zona" value="oeste"> Zona Oeste
+                    </label>
+                </div>
+
+                <!-- Segundo grupo de filtros: Naturaleza del material -->
+                <div class="filter__group" style="margin-top: 1.5rem;">
+                    <p class="filter__group-title">Tipo de Material</p>
+                    <label class="filter__option">
+                        <input type="checkbox" name="material" value="arenas"> Arenas
+                    </label>
+                    <label class="filter__option">
+                        <input type="checkbox" name="material" value="gravas"> Gravas
+                    </label>
+                    <label class="filter__option">
+                        <input type="checkbox" name="material" value="tierras"> Tierras
+                    </label>
+                </div>
+            </aside>
+
+            <!-- Grid de Tarjetas de Áridos: Sección que alberga iterativamente el catálogo -->
+            <section class="catalog__list" id="catalog-list">
+
+                <!-- Tarjeta 1 -->
+                <article class="card" data-zona="centro,sur" data-material="arenas">
+                    <img src="img/arena_rio.png" alt="Arena de Río" class="card__image">
+                    <div class="card__content">
+                        <h3 class="card__title">Arena de Río</h3>
+                        <p class="card__description">Ideal para la elaboración de hormigón y mezclas asfálticas por su
+                            gran pureza.</p>
+                        <a href="detalle.html?id=arena-rio" class="card__btn">Ver Detalle</a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2 -->
+                <article class="card" data-zona="norte,este" data-material="gravas">
+                    <img src="img/zahorra.png" alt="Zahorra Artificial" class="card__image">
+                    <div class="card__content">
+                        <h3 class="card__title">Zahorra Artificial</h3>
+                        <p class="card__description">Material granular perfecto para la construcción de bases y subbases
+                            de carreteras.</p>
+                        <a href="detalle.html?id=zahorra" class="card__btn">Ver Detalle</a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3 -->
+                <article class="card" data-zona="sur,oeste" data-material="gravas">
+                    <img src="img/grava.png" alt="Grava" class="card__image">
+                    <div class="card__content">
+                        <h3 class="card__title">Grava</h3>
+                        <p class="card__description">Árido grueso utilizado fundamentalmente para la fabricación de
+                            hormigón resistente.</p>
+                        <a href="detalle.html?id=grava" class="card__btn">Ver Detalle</a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 4 -->
+                <article class="card" data-zona="norte,centro" data-material="arenas">
+                    <img src="img/arena_miga.png" alt="Arena de Miga" class="card__image">
+                    <div class="card__content">
+                        <h3 class="card__title">Arena de Miga</h3>
+                        <p class="card__description">Arena fina ideal para enfoscados y trabajos de albañilería general.
+                        </p>
+                        <a href="detalle.html?id=arena-miga" class="card__btn">Ver Detalle</a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 5 -->
+                <article class="card" data-zona="este,oeste" data-material="gravas">
+                    <img src="img/escollera.png" alt="Piedra de Escollera" class="card__image">
+                    <div class="card__content">
+                        <h3 class="card__title">Piedra de Escollera</h3>
+                        <p class="card__description">Rocas de gran tamaño usadas en muros de contención y estabilización
+                            de taludes.</p>
+                        <a href="detalle.html?id=escollera" class="card__btn">Ver Detalle</a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 6 -->
+                <article class="card" data-zona="norte,sur,centro,este,oeste" data-material="tierras">
+                    <img src="img/tierra_vegetal.png" alt="Tierra Vegetal" class="card__image">
+                    <div class="card__content">
+                        <h3 class="card__title">Tierra Vegetal</h3>
+                        <p class="card__description">Tierra orgánica de alta calidad, rica en nutrientes para jardinería
+                            y paisajismo agrícola.</p>
+                        <a href="detalle.html?id=tierra-vegetal" class="card__btn">Ver Detalle</a>
+                    </div>
+                </article>
+
+            </section>
+            <script>
+                // Esperamos a que el DOM esté completamente cargado antes de ejecutar JS
+                document.addEventListener("DOMContentLoaded", () => {
+                    // Seleccionar todas las casillas de verificación de zonas y materiales
+                    const checkboxesZonas = document.querySelectorAll('input[name="zona"]');
+                    const checkboxesMateriales = document.querySelectorAll('input[name="material"]');
+                    // Seleccionar todas las tarjetas del catálogo
+                    const cards = document.querySelectorAll('.card');
+
+                    // Función de ayuda que invoca el filtrado principal
+                    const updateFilters = () => {
+                        filterCards();
+                    };
+
+                    // Añadir 'listeners' o escuchadores de eventos a cada checkbox
+                    // Si el estado cambia (marcado/desmarcado), se actualiza el filtro
+                    checkboxesZonas.forEach(cb => cb.addEventListener('change', updateFilters));
+                    checkboxesMateriales.forEach(cb => cb.addEventListener('change', updateFilters));
+
+                    // Lógica principal de filtrado combinado e interactivo
+                    function filterCards() {
+                        // Extraemos un Array con los valores (value="") de las casillas que están marcadas actualmente
+                        const activeZones = Array.from(checkboxesZonas).filter(cb => cb.checked).map(cb => cb.value);
+                        const activeMaterials = Array.from(checkboxesMateriales).filter(cb => cb.checked).map(cb => cb.value);
+
+                        // Iteramos sobre cada tarjeta individualmente
+                        cards.forEach(card => {
+                            // Extraemos las zonas (puede pertenecer a varias, separadas por coma) y el material de la tarjeta
+                            const cardZones = card.getAttribute('data-zona').split(',');
+                            const cardMaterial = card.getAttribute('data-material');
+
+                            // Comprobamos si la tarjeta coincide con los filtros elegidos
+                            // Si el filtro está vacío (lenght === 0) también se considera válido
+                            const matchZone = activeZones.length === 0 || activeZones.some(zone => cardZones.includes(zone));
+                            const matchMaterial = activeMaterials.length === 0 || activeMaterials.includes(cardMaterial);
+
+                            // Si la tarjeta cuadra tanto en zona como en material, borramos el display (muestra). 
+                            // En caso contrario, aplicamos 'none' (oculta).
+                            card.style.display = (matchZone && matchMaterial) ? '' : 'none';
+                        });
+                    }
+                });
+            </script>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto" class="footer">
+        <div class="footer__container">
+            <div class="footer__contact">
+                <h3 class="footer__contact-title">Transportes Gadeol SL</h3>
+                <div class="footer__contact-info">
+                    <p>📍 Pozuelo del Rey, Comunidad de Madrid</p>
+                    <p>📞 +34 91 123 45 67</p>
+                    <p>✉️ info@gadeol.es</p>
+                </div>
+            </div>
+            <div class="footer__contact">
+                <h3 class="footer__contact-title">Horario</h3>
+                <div class="footer__contact-info">
+                    <p>Lunes - Viernes: 07:00 - 18:00</p>
+                    <p>Sábados: 08:00 - 14:00</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer__copyright">
+            &copy; 2026 Transportes Gadeol SL. Todos los derechos reservados.
+        </div>
+    </footer>
+
+</body>
+
+</html>

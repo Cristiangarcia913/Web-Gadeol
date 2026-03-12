@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Logistica Component (Timeline de Operaciones)
+   ========================================================================== */
+
+@import '../base/variables';
+
+/* BEM Block Principal */
+.logistica {
+    padding: 4rem 1rem;
+    background-color: $white;
+
+    /* Envoltura máxima de contenido central */
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    /* Elemento: __timeline (El contenedor de la cuadrícula o Grid) */
+    &__timeline {
+        /* CSS Grid Layout: Sistema bidimensional muy potente */
+        display: grid;
+        /* Mobile First: Por defecto, crea 1 fracción por fila (apilados verticalmente) */
+        grid-template-columns: 1fr;
+        gap: 2rem;
+
+        /* En resoluciones de Escritorio (Tablet/PC) */
+        @media (min-width: $breakpoint-md) {
+            /* Transformamos la cuadrícula para forzar exactamente 3 columnas del mismo tamaño (1 Fraction) */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+    }
+
+    /* Elemento: __step (Cada fase individual) */
+    &__step {
+        background-color: $bg-color;
+        padding: 2rem;
+        border-radius: 8px;
+        /* Bordes suaves */
+        text-align: center;
+        /* box-shadow: crea una sombra sutil para despegar visualmente la tarjeta del fondo */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        /* Declaramos que cualquier cambio en la propiedad 'transform' tardará 0.3 segundos en animarse */
+        transition: transform 0.3s ease;
+
+        /* Micro-animación de Interacción: Al pasar el ratón, el paso flota 5 píxeles hacia arriba (-5px en el eje Y) */
+        &:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Icono tipográfico gigante */
+        &-icon {
+            font-size: 3rem;
+            color: $primary-color;
+            margin-bottom: 1rem;
+        }
+
+        &-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        &-text {
+            color: $text-color;
+        }
+    }
+}

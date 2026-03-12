@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detalle de Zahorra Artificial y cálculo de viaje en la Comunidad de Madrid.">
+    <title>Zahorra Artificial | Transportes Gadeol SL</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- Header (Nivel 3) -->
+    <header class="header">
+        <div class="header__container">
+            <div class="header__logo">
+                <a href="index.html">
+                    <img src="img/logo.png" alt="Transportes Gadeol SL"
+                        style="height: 60px; width: auto; object-fit: contain;">
+                </a>
+            </div>
+            <nav class="header__nav">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item"><a href="index.html">Inicio</a></li>
+                    <li class="header__nav-item"><a href="catalogo.html">Catálogo de Áridos</a></li>
+                    <li class="header__nav-item"><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="padding: 2rem 1rem; max-width: 1200px; margin: 0 auto; width: 100%;">
+
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumb" aria-label="Breadcrumbs">
+            <ol class="breadcrumb__list">
+                <li class="breadcrumb__item"><a href="index.html" class="breadcrumb__link">Inicio</a></li>
+                <li class="breadcrumb__separator">&gt;</li>
+                <li class="breadcrumb__item"><a href="catalogo.html" class="breadcrumb__link">Áridos</a></li>
+                <li class="breadcrumb__separator">&gt;</li>
+                <li class="breadcrumb__item breadcrumb__item--current" id="bread-current" aria-current="page">Material
+                </li>
+            </ol>
+        </nav>
+
+        <div
+            style="display: grid; grid-template-columns: 1fr; gap: 2rem; @media (min-width: 768px) { grid-template-columns: 1fr 1fr; }">
+
+            <!-- Detalles del Material -->
+            <section class="material-details">
+                <img id="detail-img" src="img/zahorra.png" alt="Detalle del material"
+                    style="width:100%; height: 400px; object-fit: cover; border-radius:8px; margin-bottom:1.5rem;">
+                <h1 id="detail-title" style="font-size: 2rem; margin-bottom: 1rem; color: #333;">Cargando Material...
+                </h1>
+                <p id="detail-desc" style="margin-bottom: 1rem; color: #555;">Por favor espere mientras cargamos la
+                    información del material seleccionado.</p>
+                <ul id="detail-list" style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: #555; list-style: disc;">
+                    <!-- Lista dinámica -->
+                </ul>
+            </section>
+
+            <!-- Formulario de Pedido -->
+            <section class="form-section">
+                <form class="form" action="#" method="POST">
+                    <h2 class="form__title">Cálculo de Viaje y Pedido</h2>
+
+                    <!-- Dibujo Camión (Origen, Destino) según especificaciones de la PEC -->
+                    <div class="form__truck-illustration">
+                        <div class="form__truck-illustration-point">Gravera (Origen)</div>
+                        <div class="form__truck-illustration-path"></div>
+                        <div class="form__truck-illustration-point">Obra (Destino)</div>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="origen" class="form__label">Punto de Origen (Nuestras graveras)</label>
+                        <select id="origen" class="form__select" required>
+                            <option value="">Seleccione una gravera...</option>
+                            <option value="arganda">Gravera Arganda del Rey</option>
+                            <option value="pinto">Gravera Pinto</option>
+                            <option value="aranjuez">Gravera Aranjuez</option>
+                        </select>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="destino" class="form__label">Dirección de Destino (Obra)</label>
+                        <input type="text" id="destino" class="form__input"
+                            placeholder="Ej. Polígono San Marcos, Getafe" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="tonelaje" class="form__label">Tonelaje Requerido (t)</label>
+                        <input type="number" id="tonelaje" class="form__input" min="1" max="24" step="1"
+                            placeholder="Ej. 12 (Máx 24t por camión)" required>
+                    </div>
+
+                    <button type="button" class="form__submit" onclick="calcularPresupuesto()">Calcular y Solicitar
+                        Presupuesto</button>
+
+                    <div id="resultado"
+                        style="margin-top: 1.5rem; padding: 1.5rem; background-color: #d32f2f20; border: 2px solid #d32f2f; border-radius: 8px; display: none; text-align: center;">
+                        <h3 style="color: #333; margin-bottom: 0.5rem;">Presupuesto Estimado</h3>
+                        <p style="font-size: 2rem; font-weight: bold; color: #000; margin-bottom: 0.5rem;"><span
+                                id="precio-total">0</span> €</p>
+                        <p style="color: #555; font-size: 0.95rem;">Ruta: <span id="res-origen"></span> ➔ <span
+                                id="res-destino"></span></p>
+                        <p style="color: #555; font-size: 0.95rem;">Carga: <span id="res-tonelaje"></span> toneladas</p>
+                    </div>
+                </form>
+
+                <script>
+                    // Función disparada por el botón "Calcular y Solicitar Presupuesto"
+                    function calcularPresupuesto() {
+                        const origenSelect = document.getElementById('origen');
+                        const destinoInput = document.getElementById('destino');
+                        const tonelajeInput = document.getElementById('tonelaje');
+
+                        // Validar campos vacíos: Comprobar que el usuario ha introducido datos antes de proceder
+                        if (!origenSelect.value || !destinoInput.value || !tonelajeInput.value) {
+                            alert("Por favor, rellena todos los campos (Origen, Destino y Tonelaje) para calcular tu presupuesto.");
+                            return; // Cortamos la ejecución si faltan datos
+                        }
+
+                        // Extraer los valores literales para el texto del resultado
+                        const origenStr = origenSelect.options[origenSelect.selectedIndex].text;
+                        const destino = destinoInput.value;
+                        const tonelaje = parseFloat(tonelajeInput.value);
+
+                        // Fórmula ficticia del presupuesto: Coste Fijo del transporte 60€ + 15€ por cada tonelada métrica de material
+                        const precioTotal = 60 + (tonelaje * 15);
+
+                        // Inyectamos dinámicamente el resultado calculado en los nodos de texto de la alerta HTML
+                        document.getElementById('precio-total').innerText = precioTotal.toFixed(2);
+                        document.getElementById('res-origen').innerText = origenStr;
+                        document.getElementById('res-destino').innerText = destino;
+                        document.getElementById('res-tonelaje').innerText = tonelaje;
+
+                        // Revelamos la capa de visualización de resultado modificando la capa CSS a block
+                        document.getElementById('resultado').style.display = 'block';
+                    }
+
+                    // Dinámica de Carga de Detalles: Simulamos una pequeña base de datos en formato JSON
+                    const dataMateriales = {
+                        "arena-rio": {
+                            title: "Arena de Río",
+                            img: "img/arena_rio.png",
+                            desc: "Arena fina de color dorado, extraída de cauces naturales. Ideal para la elaboración de hormigón y mezclas asfálticas de alta calidad.",
+                            list: ["Alta pureza", "Ideal para morteros", "Excelente maleabilidad"]
+                        },
+                        "zahorra": {
+                            title: "Zahorra Artificial",
+                            img: "img/zahorra.png",
+                            desc: "Mezcla homogénea de áridos triturados de granulometría continua. El material más demandado para capas de base.",
+                            list: ["Alta capacidad portante", "Excelente compactación", "Ideal para firmes rígidos"]
+                        },
+                        "grava": {
+                            title: "Grava Clasificada",
+                            img: "img/grava.png",
+                            desc: "Árido grueso fundamental para la fabricación de hormigones resistentes estructuralmente y para drenajes.",
+                            list: ["Alta resistencia a la compresión", "Evita humedades", "Granulometrías de 12 a 20mm"]
+                        },
+                        "arena-miga": {
+                            title: "Arena de Miga",
+                            img: "img/arena_miga.png",
+                            desc: "Arena muy fina con cierto contenido de arcilla, ideal para adherencias rápidas en albañilería general.",
+                            list: ["Secado óptimo", "Alta adherencia", "Uso en enfoscados"]
+                        },
+                        "escollera": {
+                            title: "Piedra de Escollera",
+                            img: "img/escollera.png",
+                            desc: "Rocas irregulares de grandes dimensiones ideales para la retención de terrenos y muros estabilizadores.",
+                            list: ["Previene la erosión", "Gran impacto estético", "Soporta altos empujes"]
+                        },
+                        "tierra-vegetal": {
+                            title: "Tierra Vegetal",
+                            img: "img/tierra_vegetal.png",
+                            desc: "Tierra orgánica de alta calidad, rica en nutrientes. Ideal para jardinería, paisajismo y cultivos.",
+                            list: ["Alta fertilidad", "Mejora el crecimiento de raíces", "Sustrato natural libre de piedras"]
+                        }
+                    };
+
+                    function cargarContenidoDinamico() {
+                        // Extraemos la URL y los parámetros de búsqueda estilo "detalle.html?id=zahorra"
+                        const params = new URLSearchParams(window.location.search);
+                        const id = params.get('id') || 'zahorra'; // Capturamos el Identificador o empleamos zahorra por defecto
+
+                        const material = dataMateriales[id];
+                        // Verificamos de que exista en nuestra pequeña base de datos simulada
+                        if (material) {
+                            // Cambiamos el contenido del HTML para concordar con la tarjeta clicada desde el catálogo
+                            document.getElementById('detail-title').innerText = material.title;
+                            document.getElementById('detail-desc').innerText = material.desc;
+                            document.getElementById('detail-img').src = material.img;
+                            document.getElementById('detail-img').alt = material.title;
+
+                            // Adicionalmente actualizamos las migas de pan (Breadcrumbs) y el Título de pestaña <title>
+                            document.getElementById('bread-current').innerText = material.title;
+                            document.title = material.title + " | Transportes Gadeol SL";
+
+                            // Vacíamos la lista provisional <ul id="detail-list"> y rellenamos <li> con los atributos exactos iterando sobre el Array
+                            const ul = document.getElementById('detail-list');
+                            ul.innerHTML = "";
+                            material.list.forEach(item => {
+                                const li = document.createElement('li');
+                                li.innerText = item;
+                                ul.appendChild(li);
+                            });
+                        }
+                    }
+
+                    // Cargar automáticamente en el arranque: Cuando la página HTML termine de cargarse, se autoejecuta cargarContenidoDinamico()
+                    window.addEventListener('DOMContentLoaded', cargarContenidoDinamico);
+
+                </script>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto" class="footer" style="margin-top: 5rem;">
+        <div class="footer__container">
+            <div class="footer__contact">
+                <h3 class="footer__contact-title">Transportes Gadeol SL</h3>
+                <div class="footer__contact-info">
+                    <p>📍 Getafe, Comunidad de Madrid</p>
+                    <p>📞 +34 91 123 45 67</p>
+                    <p>✉️ info@gadeol.es</p>
+                </div>
+            </div>
+            <div class="footer__contact">
+                <h3 class="footer__contact-title">Horario</h3>
+                <div class="footer__contact-info">
+                    <p>Lunes - Viernes: 07:00 - 18:00</p>
+                    <p>Sábados: 08:00 - 14:00</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer__copyright">
+            &copy; 2026 Transportes Gadeol SL. Todos los derechos reservados.
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Form Component (Estilos interactivos para el cálculo de fletes)
+   ========================================================================== */
+
+@import '../base/variables';
+
+/* Bloque principal Formulario */
+.form {
+    background-color: $white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+    /* Elemento BEM Título (h2) */
+    &__title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: $secondary-color;
+        text-align: center;
+    }
+
+    /* Agrupaciones estructurales label+input */
+    &__group {
+        margin-bottom: 1.5rem;
+    }
+
+    /* Etiqueta de texto */
+    &__label {
+        display: block; // Fuerza salto de línea para poner la etiqueta arriba del cajón
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+        color: $text-color;
+    }
+
+    /* Estilos compartidos para las cajas de input y los selectores desplegables */
+    &__input,
+    &__select {
+        width: 100%; // Toma todo el ancho disponible del 50% de grid de su contenedor padre
+        padding: 0.75rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-family: inherit;
+
+        /* Pseudoclase ":focus" se aplica cuando el usuario hace clic o tabula hacia dentro de esta caja */
+        &:focus {
+            outline: none; // Eliminamos el borde de enfoque azul horrible por defecto de los navegadores
+            border-color: $primary-color;
+            /* Inyectamos una fina Sombra Exterior de color rojo translúcido (20% opaco) */
+            box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2);
+        }
+    }
+
+    /* Botón de envío o cálculo interactivo */
+    &__submit {
+        width: 100%;
+        padding: 1rem;
+        background-color: $primary-color;
+        color: $white; // Contraste óptimo (blanco vivo) encima del rojo corporativo
+        font-weight: bold;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        font-size: 1.1rem;
+
+        &:hover {
+            background-color: darken($primary-color, 10%);
+            /* Rojo 10% más oscuro que $primary-color */
+        }
+    }
+
+    /* ==========================================================================
+       Truck Illustration specific for form
+       (Miniatura decorativa animada según la PEC)
+       ========================================================================== */
+    &__truck-illustration {
+        /* Flexbox alineado y balanceado al extremo de ambos márgenes laterales */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background-color: $bg-color;
+        border-radius: 8px;
+
+        &-point {
+            text-align: center;
+            font-weight: bold;
+            color: $secondary-color;
+        }
+
+        /* La "Carretera" artificial creada con un bloque lineal CSS */
+        &-path {
+            flex-grow: 1;
+            /* Ocupará de ancho "todo lo que pueda" hasta tocar los topes laterales */
+            height: 2px;
+            background-color: $primary-color;
+            margin: 0 1rem;
+            position: relative;
+            /* Base para anclar la furgoneta al medio del segmento */
+
+            /* Pseudoelemento para inyectar un emoticono sin escribirlo en el HTML */
+            &::after {
+                content: '🚚';
+                position: absolute;
+                /* Desanclado del flujo de la caja, posicionamiento absoluto con respecto a su padre (path) */
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                /* Centrado matemático X/Y */
+                font-size: 2rem;
+                /* Zoom semántico gigante al camioncito */
+            }
+        }
+    }
+}

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Footer Layout (Pie de Página Estructural)
+   ========================================================================== */
+
+/* 
+  Bloque principal BEM: .footer
+  Define los estilos de fondo oscuro y texto claro para contrastar con la web.
+*/
+.footer {
+    background-color: $secondary-color;
+    color: $white;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+    /* Separación garantizada del bloque de contenido principal */
+
+    /* Elemento BEM: .footer__container (Contenedor centrado) */
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+
+        /* Flexbox: Distribución vertical en móviles (Mobile First) */
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+
+        /* En ordenadores (Desktop), los bloques de contacto pasan a estar en una fila (horizontales) */
+        @media (min-width: $breakpoint-md) {
+            flex-direction: row;
+            justify-content: space-between;
+            text-align: left;
+        }
+    }
+
+    /* Elemento BEM: .footer__contact (Bloques informativos iterativos) */
+    &__contact {
+
+        /* Elemento anidado: .footer__contact-title */
+        &-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: $primary-color;
+            /* Usamos el color corporativo para destacar los títulos */
+        }
+
+        /* Elemento anidado: .footer__contact-info */
+        &-info {
+            font-size: 0.9rem;
+
+            /* Selector de hijo directo (Solo afecta a las etiquetas <p> justo dentro de info) */
+            &>p {
+                margin-bottom: 0.5rem;
+            }
+        }
+    }
+
+    /* Elemento BEM: .footer__copyright */
+    &__copyright {
+        margin-top: 2rem;
+        text-align: center;
+        font-size: 0.8rem;
+        /* Línea superior semi-transparente para separar los derechos del resto del pie de página */
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1rem;
+    }
+}

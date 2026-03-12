@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Declaración del idioma principal de la página como español para SEO y accesibilidad -->
+<html lang="es">
+
+<head>
+    <!-- Metadatos de configuración básicos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta descripción crucial para el posicionamiento en buscadores (SEO) -->
+    <meta name="description"
+        content="Transportes Gadeol SL: Especialistas en transporte de áridos (grava, arena, miga) en la Comunidad de Madrid.">
+    <title>Transportes Gadeol SL | Transporte de Áridos en Madrid</title>
+    <!-- Enlace a la hoja de estilos principal compilada desde SASS -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- Header (Nivel 1): Cabecera principal repetida en cada página -->
+    <header class="header">
+        <div class="header__container">
+            <!-- Bloque de logotipo que enlaza a la página de inicio -->
+            <div class="header__logo">
+                <a href="index.html">
+                    <img src="img/logo.png" alt="Transportes Gadeol SL"
+                        style="height: 60px; width: auto; object-fit: contain;">
+                </a>
+            </div>
+            <!-- Menú de navegación principal -->
+            <nav class="header__nav">
+                <!-- Lista desordenada para elementos de Semantic HTML de navegación -->
+                <ul class="header__nav-list">
+                    <li class="header__nav-item"><a href="index.html">Inicio</a></li>
+                    <li class="header__nav-item"><a href="catalogo.html">Catálogo de Áridos</a></li>
+                    <li class="header__nav-item"><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido Principal: <main> informa a los lectores de pantalla dónde inicia el contenido relevante -->
+    <main class="main-content">
+        <!-- Hero Section (Nivel 1): Sección principal y más visual de bienvenida -->
+        <section class="hero">
+            <picture>
+                <!-- Uso de etiqueta <picture> para servir la imagen AVIF si es posible como requiere la PEC -->
+                <source srcset="img/hero_camion.png" type="image/avif">
+                <img src="img/hero_camion.png" alt="Camiones de carga de áridos" class="hero__image">
+            </picture>
+            <div class="hero__content">
+                <h1 class="hero__title">Transporte Eficiente de Áridos</h1>
+                <p class="hero__subtitle">Llevamos tu material de la gravera a la obra, en la Comunidad de Madrid.</p>
+                <!-- Botón Call-to-Action conectando con el catálogo -->
+                <a href="catalogo.html" class="hero__cta">Ver Catálogo</a>
+            </div>
+        </section>
+
+        <!-- Sección Logística (Nivel 1): Timeline de operaciones usando Flex/Grid -->
+        <section id="logistica" class="logistica">
+            <div class="logistica__container">
+                <h2 class="logistica__title">Nuestra Logística de Transporte</h2>
+                <!-- Contenedor general que aplica grid-template-columns en escritorio -->
+                <div class="logistica__timeline">
+                    <!-- Cada paso representa un artículo independiente -->
+                    <article class="logistica__step">
+                        <div class="logistica__step-icon">⛰️</div>
+                        <h3 class="logistica__step-title">1. Origen</h3>
+                        <p class="logistica__step-text">Extraemos el árido directamente desde nuestras graveras de
+                            confianza.</p>
+                    </article>
+
+                    <article class="logistica__step">
+                        <div class="logistica__step-icon">🚚</div>
+                        <h3 class="logistica__step-title">2. Trayecto</h3>
+                        <p class="logistica__step-text">Transportamos de manera segura con nuestra flota de camiones de
+                            gran tonelaje.</p>
+                    </article>
+
+                    <article class="logistica__step">
+                        <div class="logistica__step-icon">🏗️</div>
+                        <h3 class="logistica__step-title">3. Destino</h3>
+                        <p class="logistica__step-text">Entregamos el material a tiempo en la ubicación exacta de tu
+                            obra.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer: Pie de página con información de contacto y derechos -->
+    <footer id="contacto" class="footer">
+        <div class="footer__container">
+            <!-- Bloque de contacto lateral izquierdo -->
+            <div class="footer__contact">
+                <h3 class="footer__contact-title">Transportes Gadeol SL</h3>
+                <div class="footer__contact-info">
+                    <p>📍 Pozuelo del Rey, Comunidad de Madrid</p>
+                    <p>📞 +34 91 123 45 67</p>
+                    <p>✉️ info@gadeol.es</p>
+                </div>
+            </div>
+            <!-- Bloque de horarios lateral derecho -->
+            <div class="footer__contact">
+                <h3 class="footer__contact-title">Horario</h3>
+                <div class="footer__contact-info">
+                    <p>Lunes - Viernes: 07:00 - 18:00</p>
+                    <p>Sábados: 08:00 - 14:00</p>
+                </div>
+            </div>
+        </div>
+        <!-- Derechos reservados centrados y separados por una línea sutil inferior -->
+        <div class="footer__copyright">
+            &copy; 2026 Transportes Gadeol SL. Todos los derechos reservados.
+        </div>
+    </footer>
+
+</body>
+
+</html>

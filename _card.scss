@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Card Component (Tarjetas y Catálogo General)
+   ========================================================================== */
+
+@import '../base/variables';
+
+/* 
+  BEM Block: .catalog
+  Este contenedor principal organiza todo el área del catálogo (Filtros + Lista de Tarjetas) 
+*/
+.catalog {
+    /* CSS Grid Layout para la estructura macro */
+    display: grid;
+    /* En móviles, filtros y tarjetas se apilan verticalmente (1 columna) */
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    /* En pantallas grandes (Desktop), creamos un Sidebar izquierdo fijo y un área derecha fluida */
+    @media (min-width: $breakpoint-lg) {
+        /* 250px exactos para el filtro, el resto (1 fraction) para las tarjetas */
+        grid-template-columns: 250px 1fr;
+    }
+
+    /* BEM Element: .catalog__list (La cuadrícula interna solo de las tarjetas) */
+    &__list {
+        display: grid;
+        grid-template-columns: 1fr;
+        /* Móviles: 1 tarjeta por fila */
+        gap: 2rem;
+
+        /* Escritorio: Transformamos la lista para mostrar 3 tarjetas por fila simultáneamente */
+        @media (min-width: $breakpoint-md) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+}
+
+/* 
+  BEM Block: .card
+  Estilos individuales para cada una de las tarjetas de material.
+*/
+.card {
+    background-color: $white;
+    border-radius: 8px;
+    /* Bordes suavemente redondeados */
+    overflow: hidden;
+    /* Evita que la imagen cuadrada sobresalga de las esquinas redondeadas de la tarjeta */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    /* Sombra difusa e imperceptible para dar volumen */
+    transition: transform 0.3s ease;
+    /* Transición fluida para el hover */
+
+    /* Usamos Flexbox vertical interno para alinear perfectamente contenido y botones */
+    display: flex;
+    flex-direction: column;
+
+    /* Efecto "Flotar" al posar el ratón encima */
+    &:hover {
+        transform: translateY(-5px);
+    }
+
+    &__image {
+        width: 100%;
+        height: 200px;
+        /* cover recorta dinámicamente el centro de la foto sin deformar el aspecto de la grava/arena */
+        object-fit: cover;
+    }
+
+    &__content {
+        padding: 1.5rem;
+        /* flex-grow: 1 fuerza a este contenedor a expandirse todo lo posible.
+           Así, si diferentes textos tienen diferente tamaño, todas las tarjetas asumen la misma altura. */
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__title {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+        color: $secondary-color;
+    }
+
+    &__description {
+        color: $text-color;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+        /* Empuja el botón obligatoriamente hasta abajo de la tarjeta */
+    }
+
+    /* Botón interno de la tarjeta */
+    &__btn {
+        display: inline-block;
+        text-align: center;
+        background-color: $secondary-color;
+        color: $white;
+        padding: 0.75rem 1rem;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+        /* margin-top: auto es el truco definitivo Flexbox para fijar botones al pie de contenedores variables */
+        margin-top: auto;
+
+        /* Invierte los colores corporativos al pasar el ratón */
+        &:hover {
+            background-color: $primary-color;
+            color: $white; // Forzar a blanco para que resalte el texto sobre el rojo
+        }
+    }
+}

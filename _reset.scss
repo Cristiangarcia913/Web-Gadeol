@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Reset CSS (Archivo de Normalización)
+   ========================================================================== */
+
+/*
+  El propósito de un archivo reset es eliminar los márgenes y rellenos por defecto 
+  que aplican los navegadores (Chrome, Firefox, Safari...). Esto nos da un "lienzo en blanco"
+  consistente en cualquier navegador.
+*/
+
+/* 
+  El selector universal (*) junto con los pseudoelementos (::before, ::after) 
+  asegura que TODOS los elementos de la web hereden esta regla.
+*/
+*,
+*::before,
+*::after {
+    /* 
+      box-sizing: border-box es crítico. Evita que el `padding` o `border` 
+      aumenten el ancho total de un elemento. El tamaño incluye el borde y el relleno.
+    */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Reglas básicas inherentes para la etiqueta <body> */
+body {
+    /* Establece una pila de tipografías seguras por defecto */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: $text-color;
+    /* Heredado desde _variables.scss */
+    background-color: $bg-color;
+    /* Heredado desde _variables.scss */
+    /* Altura de línea para mejorar la legibilidad de los párrafos largos */
+    line-height: 1.6;
+}
+
+/* Reseteo de enlaces (<a>) para quitar el subrayado por defecto y heredar color */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Quitamos los puntos de viñeta de todas las listas ul/ol */
+ul {
+    list-style: none;
+}
+
+/* 
+  Hacemos que todas las imágenes sean responsivas por defecto.
+  max-width: 100% permite que la imagen se encoja si el contenedor es más pequeño.
+  display: block remueve el pequeño espacio en blanco fantasma debajo de las imágenes.
+*/
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}

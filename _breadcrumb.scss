@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Breadcrumb Component (Migas de pan para navegación)
+   ========================================================================== */
+
+@import '../base/variables';
+
+/* Bloque contenedor de las migas de pan */
+.breadcrumb {
+    background-color: transparent;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+
+    /* Elemento: la lista HTML <ol> */
+    &__list {
+        display: flex;
+        /* Dispone los enlaces en línea horizontal */
+        flex-wrap: wrap;
+        /* Si la ruta es muy larga en móviles, permite salto de línea */
+        align-items: center;
+        /* Centra verticalmente los textos y las flechas */
+        gap: 0.5rem;
+        /* Espaciado uniforme de medio bloque */
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        /* Ocultamos los números nativos de la <ol> */
+    }
+
+    /* Elemento: cada punto de ruta <li> */
+    &__item {
+        font-size: 0.9rem;
+        line-height: 1.5;
+
+        /* Modificador BEM: Estado "actual" o página presente (--current) */
+        &--current {
+            color: $primary-color; // Destacamos la página actual en rojo corporativo
+            font-weight: bold;
+        }
+    }
+
+    /* Enlace interactivo */
+    &__link {
+        color: $text-color;
+        transition: color 0.3s;
+
+        /* Pinta el enlace de rojo al hacer hover */
+        &:hover {
+            color: $primary-color;
+        }
+    }
+
+    /* Separador visual clásico del tipo ">" */
+    &__separator {
+        color: $text-color;
+        font-size: 0.8rem;
+        /* Ligeramente más pequeño que el texto para no restar protagonismo */
+    }
+}

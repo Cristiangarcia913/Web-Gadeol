@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Filter Component (Barra lateral interactiva de opciones)
+   ========================================================================== */
+
+@import '../base/variables';
+
+/* 
+  BEM Block: .filter
+  Contenedor visual blanco sólido que contrasta con el fondo gris de la jerarquía inferior
+*/
+.filter {
+    background-color: $white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+    /* Elemento: __title (El H2 "Filtrar por Zona") */
+    &__title {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        font-weight: bold;
+        /* Subrayado grueso de decoración inferior en el color corporativo */
+        border-bottom: 2px solid $primary-color;
+        padding-bottom: 0.5rem;
+    }
+
+    /* Elemento: __group (Separador de secciones "Zona vs Naturaleza") */
+    &__group {
+        margin-bottom: 1.5rem;
+
+        &-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: $secondary-color;
+            /* Gris muy oscuro para contrastar con body text regular */
+        }
+    }
+
+    /* Elemento: __option (Alineación individual de las casillas [x] y texto) */
+    &__option {
+        display: block; // Forza a que cada Checkbox caiga en su propia línea
+        margin-bottom: 0.5rem;
+        cursor: pointer; // Altera el ratón para señalar que la etiqueta en sí misma es un botón interactivo
+
+        /* Anidación anónima: Margen del cuadrado mismo de selección */
+        input {
+            margin-right: 0.5rem;
+        }
+    }
+}

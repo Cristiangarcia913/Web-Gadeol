@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Header Layout (Cabecera Global de la Web)
+   ========================================================================== */
+
+/* 
+  Este archivo utiliza la fuerza de la sintaxis anidada de SASS (&) 
+  junto con la convención de nombres BEM (Block, Element, Modifier).
+  - Bloque: .header
+  - Elemento: &__container (compila como .header__container)
+*/
+
+.header {
+    background-color: $white;
+    /* Sombreamos sutilmente la base para separarlo del contenido principal */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+
+    /* Efecto "Pegajoso" - Permite que el menú se quede anclado arriba al hacer scroll */
+    position: sticky;
+    top: 0;
+    /* Z-index alto para flotar por encima de imágenes y tarjetas */
+    z-index: 100;
+
+    &__container {
+        /* Limitamos el ancho para pantallas ultrapanorámicas y lo centramos (margin: 0 auto) */
+        max-width: 1200px;
+        margin: 0 auto;
+
+        /* Flexbox: Disposición unidimensional fluida */
+        display: flex;
+        flex-direction: column;
+        /* Apila logo y lista verticalmente en móviles (Mobile First) */
+        align-items: center;
+        gap: 1rem;
+
+        /* Media Query: Cuando la pantalla supera los 768px (Tablet/Desktop) */
+        @media (min-width: $breakpoint-md) {
+            flex-direction: row;
+            /* Coloca el logo a la izquierda y el menú a la derecha */
+            justify-content: space-between;
+        }
+    }
+
+    &__logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: $primary-color;
+        /* Rojo Gadeol */
+        text-transform: uppercase;
+    }
+
+    &__nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        /* Si hay muchas opciones de menú y no caben, bajan de línea */
+        gap: 1.5rem;
+        justify-content: center;
+    }
+
+    &__nav-item {
+        font-weight: 500;
+
+        /* Hover (cuando pasamos el ratón por encima). Compila a .header__nav-item:hover */
+        &:hover {
+            color: $primary-color;
+        }
+    }
+}
